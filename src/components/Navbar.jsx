@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import { Link as ScrollLink } from 'react-router-dom'
 import { Menu, X, Mail } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 
@@ -25,23 +25,53 @@ const Navbar = () => {
     { name: 'Contact', href: '#contact' },
   ]
 
+  const handleLinkClick = (href) => {
+    setOpen(false)
+
+    // Allow menu to close, then scroll to section
+    setTimeout(() => {
+      const target = document.querySelector(href)
+      if (target) {
+        const navbarHeight = 64 // 4rem = 64px ( Navbar height)
+        const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navbarHeight
+        window.scrollTo({
+          top: targetPosition,
+          behavior: 'smooth'
+        })
+      }
+    }, 300)
+  }
+
+  const handleDesktopLinkClick = (href) => {
+    const target = document.querySelector(href)
+    if (target) {
+      const navbarHeight = 64 // 4rem = 64px
+      const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navbarHeight
+      window.scrollTo({
+        top: targetPosition,
+        behavior: 'smooth'
+      })
+    }
+  }
+
   return (
     <nav className={`fixed top-0 w-full z-50 transition-all ${scrolled ? 'bg-card shadow-lg' : 'bg-transparent'}`}>
       <div className="container">
         <div className="flex justify-between items-center h-16">
-          <Link to="/" className="text-2xl font-bold text-foreground">
+          <ScrollLink to="/" className="text-2xl font-bold text-foreground">
             A. Charukesh
-          </Link>
+          </ScrollLink>
 
           <div className="hidden md:flex items-center space-x-8">
             {navLinks.map((link) => (
-              <Link
+              <a
                 key={link.name}
-                to={link.href}
+                href={link.href}
+                onClick={() => handleDesktopLinkClick(link.href)}
                 className="text-secondary hover:text-primary transition-colors duration-200"
               >
                 {link.name}
-              </Link>
+              </a>
             ))}
             <a
               href="mailto:anumanchipallicharukesh@gmail.com"
@@ -106,18 +136,18 @@ const Navbar = () => {
             <div className="container h-full flex flex-col justify-center">
               <div className="space-y-6">
                 {navLinks.map((link) => (
-                  <Link
+                  <a
                     key={link.name}
-                    to={link.href}
-                    onClick={() => setOpen(false)}
+                    href={link.href}
+                    onClick={() => handleLinkClick(link.href)}
                     className="block text-2xl text-secondary hover:text-primary transition-colors duration-200 font-medium"
                   >
                     {link.name}
-                  </Link>
+                  </a>
                 ))}
                 <a
                   href="mailto:anumanchipallicharukesh@gmail.com"
-                  onClick={() => setOpen(false)}
+                  onClick={() => handleLinkClick('#contact')}
                   className="block text-2xl text-secondary hover:text-primary transition-colors duration-200 font-medium flex items-center gap-3"
                 >
                   <Mail size={24} />

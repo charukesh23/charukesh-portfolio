@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Menu, X, Mail } from 'lucide-react'
+import { motion, AnimatePresence } from 'framer-motion'
 
 const Navbar = () => {
   const [open, setOpen] = useState(false)
@@ -54,32 +55,79 @@ const Navbar = () => {
           <div className="md:hidden">
             <button
               onClick={() => setOpen(!open)}
-              className="btn-icon"
+              className="relative w-10 h-10 flex items-center justify-center transition-all duration-300 hover:text-primary"
+              aria-label={open ? 'Close menu' : 'Open menu'}
             >
-              {open ? <X size={20} /> : <Menu size={20} />}
+              <AnimatePresence mode="wait">
+                {open ? (
+                  <motion.span
+                    key="close"
+                    initial={{ rotate: -90, opacity: 0 }}
+                    animate={{ rotate: 0, opacity: 1 }}
+                    exit={{ rotate: 90, opacity: 0 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <X size={24} className="text-primary" />
+                  </motion.span>
+                ) : (
+                  <motion.span
+                    key="menu"
+                    initial={{ rotate: 90, opacity: 0 }}
+                    animate={{ rotate: 0, opacity: 1 }}
+                    exit={{ rotate: -90, opacity: 0 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <Menu size={24} className="text-primary" />
+                  </motion.span>
+                )}
+              </AnimatePresence>
             </button>
           </div>
         </div>
       </div>
 
-      {open && (
-        <div className="md:hidden bg-card border-t border-border">
-          <div className="container">
-            <div className="py-4">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  to={link.href}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'calc(100vh - 4rem)' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.4, ease: 'easeInOut' }}
+            className="md:hidden bg-card/95 backdrop-blur-sm"
+            style={{
+              position: 'absolute',
+              top: '4rem',
+              left: 0,
+              right: 0,
+              zIndex: 40,
+              borderTop: '1px solid var(--border)',
+            }}
+          >
+            <div className="container h-full flex flex-col justify-center">
+              <div className="space-y-6">
+                {navLinks.map((link) => (
+                  <Link
+                    key={link.name}
+                    to={link.href}
+                    onClick={() => setOpen(false)}
+                    className="block text-2xl text-secondary hover:text-primary transition-colors duration-200 font-medium"
+                  >
+                    {link.name}
+                  </Link>
+                ))}
+                <a
+                  href="mailto:anumanchipallicharukesh@gmail.com"
                   onClick={() => setOpen(false)}
-                  className="block py-2 text-secondary hover:text-primary transition-colors duration-200"
+                  className="block text-2xl text-secondary hover:text-primary transition-colors duration-200 font-medium flex items-center gap-3"
                 >
-                  {link.name}
-                </Link>
-              ))}
+                  <Mail size={24} />
+                  Contact
+                </a>
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </nav>
   )
 }

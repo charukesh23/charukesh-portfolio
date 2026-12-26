@@ -57,9 +57,9 @@ const About = () => {
                 <Briefcase className="text-primary" style={{ marginRight: '0.75rem' }} />
                 Core Interests
               </h3>
-              <div className="flex flex-wrap">
+              <div className="flex flex-wrap gap-2 max-w-full">
                 {['Data Analytics', 'Data Science', 'Python', 'SQL', 'Machine Learning', 'Data Visualization', 'Business Intelligence', 'AI Applications'].map((skill) => (
-                  <span key={skill} className="badge">
+                  <span key={skill} className="badge flex-shrink-0">
                     {skill}
                   </span>
                 ))}

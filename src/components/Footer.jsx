@@ -1,4 +1,4 @@
-import { Mail, Phone } from 'lucide-react'
+import { Mail } from 'lucide-react'
 
 const GitHubIcon = () => (
   <svg className="icon-size-6" fill="currentColor" viewBox="0 0 24 24">

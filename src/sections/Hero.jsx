@@ -66,21 +66,22 @@ const Hero = () => {
             </a>
           </motion.div>
 
-          <div className="flex justify-center space-x-12 pt-8 text-secondary">
+          {/* Skills row with increased vertical spacing from buttons */}
+          <div className="flex justify-center space-x-8 pt-12 text-secondary">
             <div className="text-center">
-              <Brain className="w-8 h-8 mx-auto mb-1" />
+              <Brain className="w-8 h-8 mx-auto mb-2" />
               <span className="text-sm">Machine Learning</span>
             </div>
             <div className="text-center">
-              <Database className="w-8 h-8 mx-auto mb-1" />
+              <Database className="w-8 h-8 mx-auto mb-2" />
               <span className="text-sm">Data Analytics</span>
             </div>
             <div className="text-center">
-              <BarChart3 className="w-8 h-8 mx-auto mb-1" />
+              <BarChart3 className="w-8 h-8 mx-auto mb-2" />
               <span className="text-sm">Data Visualization</span>
             </div>
             <div className="text-center">
-              <Computer className="w-8 h-8 mx-auto mb-1" />
+              <Computer className="w-8 h-8 mx-auto mb-2" />
               <span className="text-sm">Python Development</span>
             </div>
           </div>

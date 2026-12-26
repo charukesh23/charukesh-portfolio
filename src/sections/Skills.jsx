@@ -35,9 +35,9 @@ const Skills = () => {
                 </div>
                 <h3>{category.title}</h3>
               </div>
-              <div className="flex flex-wrap">
+              <div className="flex flex-wrap gap-2 max-w-full">
                 {category.skills.map((skill) => (
-                  <span key={skill} className="badge">
+                  <span key={skill} className="badge flex-shrink-0">
                     {skill}
                   </span>
                 ))}

@@ -3,8 +3,8 @@ import { motion } from 'framer-motion'
 
 const Hero = () => {
   return (
-    <section id="hero" className="min-h-screen flex items-center justify-center pt-16 pb-24 bg-gradient-to-br from-background via-secondary/5 to-background">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+    <section id="hero" className="min-h-screen flex items-center justify-center pt-16">
+      <div className="container">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -34,7 +34,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-lg text-foreground/70 max-w-3xl mx-auto"
+            className="text-lg text-foreground max-w-3xl mx-auto"
           >
             Computer Science undergraduate specializing in Data Science, passionate about transforming raw data into actionable insights through Python, SQL, and machine learning.
           </motion.p>
@@ -47,26 +47,26 @@ const Hero = () => {
           >
             <a
               href="#projects"
-              className="px-8 py-3 bg-primary text-white rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105"
+              className="btn btn-primary"
             >
               View My Projects
             </a>
             <a
               href="/resume.pdf"
               download="charukesh-resume.pdf"
-              className="px-8 py-3 border-2 border-primary text-primary rounded-full font-semibold hover:bg-primary/10 transition-all duration-200"
+              className="btn"
             >
               Download Resume
             </a>
             <a
               href="#contact"
-              className="px-8 py-3 bg-secondary text-white rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105"
+              className="btn btn-outline"
             >
               Contact Me
             </a>
           </motion.div>
 
-          <div className="flex justify-center space-x-12 pt-8 text-foreground/60">
+          <div className="flex justify-center space-x-12 pt-8 text-secondary">
             <div className="text-center">
               <Brain className="w-8 h-8 mx-auto mb-1" />
               <span className="text-sm">Machine Learning</span>

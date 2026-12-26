@@ -1,11 +1,10 @@
 import { useState, useEffect } from 'react'
-import { Link, useLocation } from 'react-router-dom'
-import { Menu, X, Moon, Sun, Download } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { Menu, X, Mail } from 'lucide-react'
 
-const Navbar = ({ darkMode, setDarkMode }) => {
+const Navbar = () => {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const location = useLocation()
 
   useEffect(() => {
     const handleScroll = () => {
@@ -16,19 +15,18 @@ const Navbar = ({ darkMode, setDarkMode }) => {
   }, [])
 
   const navLinks = [
-    { name: 'Home', href: '/' },
     { name: 'About', href: '#about' },
     { name: 'Skills', href: '#skills' },
     { name: 'Experience', href: '#experience' },
     { name: 'Projects', href: '#projects' },
     { name: 'Education', href: '#education' },
-    { name: 'Leadership', href: '#leadership' },
+    { name: 'Achievements', href: '#leadership' },
     { name: 'Contact', href: '#contact' },
   ]
 
   return (
-    <nav className={`fixed top-0 w-full z-50 transition-all ${scrolled ? 'bg-background/95 backdrop-blur shadow-md' : 'bg-transparent'}`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <nav className={`fixed top-0 w-full z-50 transition-all ${scrolled ? 'bg-card shadow-lg' : 'bg-transparent'}`}>
+      <div className="container">
         <div className="flex justify-between items-center h-16">
           <Link to="/" className="text-2xl font-bold text-foreground">
             A. Charukesh
@@ -44,31 +42,19 @@ const Navbar = ({ darkMode, setDarkMode }) => {
                 {link.name}
               </Link>
             ))}
-            <button
-              onClick={() => {
-                const link = document.createElement('a')
-                link.href = '/resume.pdf'
-                link.download = 'charukesh-resume.pdf'
-                link.click()
-              }}
-              className="flex items-center space-x-1 text-secondary hover:text-primary transition-colors duration-200"
+            <a
+              href="mailto:anumanchipallicharukesh@gmail.com"
+              className="btn btn-outline btn-icon"
+              aria-label="Email"
             >
-              <Download size={16} />
-              <span>Resume</span>
-            </button>
+              <Mail size={20} />
+            </a>
           </div>
 
-          <div className="flex items-center space-x-4">
-            <button
-              onClick={() => setDarkMode(!darkMode)}
-              className="p-2 rounded-lg hover:bg-secondary/10 transition-colors duration-200"
-            >
-              {darkMode ? <Sun size={20} /> : <Moon size={20} />}
-            </button>
-
+          <div className="md:hidden">
             <button
               onClick={() => setOpen(!open)}
-              className="md:hidden p-2 rounded-lg hover:bg-secondary/10 transition-colors duration-200"
+              className="btn-icon"
             >
               {open ? <X size={20} /> : <Menu size={20} />}
             </button>
@@ -77,18 +63,20 @@ const Navbar = ({ darkMode, setDarkMode }) => {
       </div>
 
       {open && (
-        <div className="md:hidden bg-background/95 backdrop-blur shadow-lg">
-          <div className="px-4 py-2 space-y-1">
-            {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                to={link.href}
-                onClick={() => setOpen(false)}
-                className="block py-2 text-secondary hover:text-primary transition-colors duration-200"
-              >
-                {link.name}
-              </Link>
-            ))}
+        <div className="md:hidden bg-card border-t border-border">
+          <div className="container">
+            <div className="py-4">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.name}
+                  to={link.href}
+                  onClick={() => setOpen(false)}
+                  className="block py-2 text-secondary hover:text-primary transition-colors duration-200"
+                >
+                  {link.name}
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       )}

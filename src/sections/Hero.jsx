@@ -52,8 +52,8 @@ const Hero = () => {
               View My Projects
             </a>
             <a
-              href="/resume.pdf"
-              download="charukesh-resume.pdf"
+              href="/A_Charukesh_Resume.pdf"
+              download="A_Charukesh_Resume.pdf"
               className="btn"
             >
               Download Resume

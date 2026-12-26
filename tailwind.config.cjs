@@ -1,6 +1,4 @@
-import { join } from 'path'
-
-export default {
+module.exports = {
   content: [
     './index.html',
     './src/**/*.{js,jsx,ts,tsx}',

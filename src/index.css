@@ -1,3 +1,7 @@
+/* This file is processed by Vite's CSS pipeline through PostCSS.
+   Tailwind CSS v4 with @tailwindcss/postcss processes @tailwind directives.
+*/
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -5,6 +9,10 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   }
 }
 

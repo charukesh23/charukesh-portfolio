@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Link as ScrollLink } from 'react-router-dom'
 import { Menu, X, Mail } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 const Navbar = () => {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const menuRef = useRef(null)
 
   useEffect(() => {
     const handleScroll = () => {
@@ -14,6 +15,23 @@ const Navbar = () => {
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
+
+  // Close menu when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (menuRef.current && !menuRef.current.contains(event.target)) {
+        setOpen(false)
+      }
+    }
+
+    if (open) {
+      document.addEventListener('mousedown', handleClickOutside)
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+    }
+  }, [open])
 
   const navLinks = [
     { name: 'About', href: '#about' },
@@ -32,7 +50,7 @@ const Navbar = () => {
     setTimeout(() => {
       const target = document.querySelector(href)
       if (target) {
-        const navbarHeight = 64 // 4rem = 64px ( Navbar height)
+        const navbarHeight = 64 // 4rem = 64px (Navbar height)
         const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navbarHeight
         window.scrollTo({
           top: targetPosition,
@@ -116,44 +134,39 @@ const Navbar = () => {
         </div>
       </div>
 
+      {/* Dropdown Mobile Menu */}
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'calc(100vh - 4rem)' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.4, ease: 'easeInOut' }}
-            className="md:hidden bg-card/95 backdrop-blur-sm"
+            ref={menuRef}
+            initial={{ opacity: 0, scale: 0.95, y: -10 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: -10 }}
+            transition={{ duration: 0.2 }}
+            className="md:hidden absolute top-full left-0 right-0 mx-auto w-64 bg-card rounded-b-xl shadow-lg border border-border"
             style={{
-              position: 'absolute',
-              top: '4rem',
-              left: 0,
-              right: 0,
-              zIndex: 40,
-              borderTop: '1px solid var(--border)',
+              zIndex: 50,
             }}
           >
-            <div className="container h-full flex flex-col justify-center">
-              <div className="space-y-6">
-                {navLinks.map((link) => (
-                  <a
-                    key={link.name}
-                    href={link.href}
-                    onClick={() => handleLinkClick(link.href)}
-                    className="block text-2xl text-secondary hover:text-primary transition-colors duration-200 font-medium"
-                  >
-                    {link.name}
-                  </a>
-                ))}
+            <div className="flex flex-col p-4 space-y-2">
+              {navLinks.map((link) => (
                 <a
-                  href="mailto:anumanchipallicharukesh@gmail.com"
-                  onClick={() => handleLinkClick('#contact')}
-                  className="block text-2xl text-secondary hover:text-primary transition-colors duration-200 font-medium flex items-center gap-3"
+                  key={link.name}
+                  href={link.href}
+                  onClick={() => handleLinkClick(link.href)}
+                  className="block py-3 px-4 text-secondary hover:text-primary hover:bg-card-darker transition-colors duration-150 rounded"
                 >
-                  <Mail size={24} />
-                  Contact
+                  {link.name}
                 </a>
-              </div>
+              ))}
+              <a
+                href="mailto:anumanchipallicharukesh@gmail.com"
+                onClick={() => handleLinkClick('#contact')}
+                className="block py-3 px-4 text-secondary hover:text-primary hover:bg-card-darker transition-colors duration-150 rounded flex items-center gap-3"
+              >
+                <Mail size={20} />
+                Contact
+              </a>
             </div>
           </motion.div>
         )}

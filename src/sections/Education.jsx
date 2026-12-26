@@ -27,59 +27,39 @@ const Education = () => {
   ]
 
   return (
-    <section id="education" className="py-24 bg-background">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center space-y-16"
-        >
-          <h2 className="text-4xl font-bold text-foreground">Education</h2>
+    <section id="education">
+      <div className="container">
+        <div className="section-title">
+          <h2>Education</h2>
+          <p>My academic foundation and qualifications.</p>
+        </div>
 
-          <div className="max-w-3xl mx-auto">
-            <div className="space-y-12">
-              {educationHistory.map((education, index) => (
-                <motion.div
-                  key={education.institution}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.8, delay: index * 0.1 }}
-                  viewport={{ once: true }}
-                  className="relative"
-                >
-                  <div className="flex items-start">
-                    <div className="flex-shrink-0 mt-1.5">
-                      <div className="w-10 h-10 bg-primary/10 text-primary rounded-full flex items-center justify-center">
-                        <GraduationCap size={20} />
-                      </div>
-                      {index < educationHistory.length - 1 && (
-                        <div className="absolute top-10 left-5 w-px h-full bg-secondary/20"></div>
-                      )}
-                    </div>
-
-                    <div className="ml-6 flex-1">
-                      <h3 className="text-xl font-semibold text-foreground">{education.degree}</h3>
-                      <p className="text-lg text-secondary mt-1">{education.institution}</p>
-                      <div className="flex items-center space-x-4 text-foreground/60 mt-2">
-                        <span className="flex items-center">
-                          <MapPin size={14} className="mr-1" />
-                          {education.location}
-                        </span>
-                        <span className="flex items-center">
-                          <Calendar size={14} className="mr-1" />
-                          {education.period}
-                        </span>
-                      </div>
-                      <p className="mt-2 text-foreground/70">{education.grade}</p>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </motion.div>
+        <div style={{ maxWidth: '800px', margin: '0 auto' }}>
+          {educationHistory.map((edu, index) => (
+            <motion.div
+              key={edu.institution}
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              viewport={{ once: true }}
+              className="card-small"
+              style={{ marginBottom: '1.5rem', display: 'flex', alignItems: 'flex-start' }}
+            >
+              <div className="icon icon-size-6 text-primary" style={{ marginRight: '1.5rem', marginTop: '0.25rem' }}>
+                <GraduationCap />
+              </div>
+              <div style={{ flex: 1 }}>
+                <h3>{edu.degree}</h3>
+                <p style={{ margin: 0, fontWeight: 600 }}>{edu.institution}</p>
+                <div className="flex" style={{ fontSize: '0.875rem', color: 'var(--secondary)', gap: '1rem', marginTop: '0.5rem' }}>
+                  <span className="flex items-center"><MapPin size={14} style={{ marginRight: '0.25rem' }} />{edu.location}</span>
+                  <span className="flex items-center"><Calendar size={14} style={{ marginRight: '0.25rem' }} />{edu.period}</span>
+                </div>
+                <p style={{ margin: '0.5rem 0 0', fontSize: '0.9rem', color: 'var(--primary)', fontWeight: 500 }}>{edu.grade}</p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   )

@@ -1,24 +1,60 @@
-/* Base Tailwind styles are imported via index.css */
+/* Premium Portfolio Design - Tailwind CSS + Custom Styles */
 
 :root {
   --foreground: #0f172a;
   --background: #ffffff;
   --primary: #0ea5e9;
+  --primary-light: #38bdf8;
   --secondary: #64748b;
+  --secondary-light: #94a3b8;
   --dark: #0f172a;
   --dark-surface: #1e293b;
+  --dark-glass: rgba(255, 255, 255, 0.05);
+  --card-bg: #f8fafc;
+  --card-bg-dark: rgba(255, 255, 255, 0.08);
+  --border-color: #e2e8f0;
+  --border-color-dark: rgba(255, 255, 255, 0.1);
 }
 
 .dark {
   --foreground: #f3f4f6;
   --background: #0f172a;
-  --primary: #0ea5e9;
-  --secondary: #64748b;
+  --primary: #38bdf8;
+  --primary-light: #7dd3fc;
+  --secondary: #94a3b8;
+  --secondary-light: #cbd5e1;
   --dark: #0f172a;
   --dark-surface: #1e293b;
+  --dark-glass: rgba(255, 255, 255, 0.1);
+  --card-bg: #111827;
+  --card-bg-dark: rgba(255, 255, 255, 0.05);
+  --border-color: #334155;
+  --border-color-dark: rgba(255, 255, 255, 0.1);
 }
 
-/* Custom color classes for consistent theming */
+:root {
+  --tw-gradient-from: var(--primary);
+  --tw-gradient-via: var(--secondary);
+  --tw-gradient-to: #0ea5e9;
+}
+
+/* Base styles */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  transition: color 0.2s ease, background-color 0.2s ease;
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* Custom color classes */
 .bg-background,
 .bg-white,
 .bg-gray-50 {
@@ -57,11 +93,25 @@
   color: var(--foreground);
 }
 
-/* Additional Tailwind utilities for design consistency */
-.rounded-xl {
-  border-radius: 0.75rem;
+/* Gradient backgrounds */
+.bg-gradient-primary {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
 }
 
+/* Glass/morphism effects */
+.backdrop-blur-lg {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass {
+  background: var(--dark-glass);
+  border: 1px solid var(--border-color-dark);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Premium shadows */
 .shadow-lg {
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
 }
@@ -70,10 +120,24 @@
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
 }
 
-.shadow-md {
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+.shadow-inner {
+  box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
 }
 
+/* Border radius */
+.rounded-xl {
+  border-radius: 0.75rem;
+}
+
+.rounded-2xl {
+  border-radius: 1rem;
+}
+
+.rounded-full {
+  border-radius: 9999px;
+}
+
+/* Transitions */
 .transition {
   transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
@@ -108,21 +172,78 @@
   transition-duration: 200ms;
 }
 
+.duration-500 {
+  --tw-duration: 300ms;
+  transition-duration: 300ms;
+}
+
+/* Hover effects */
 .hover\:scale-105:hover {
   transform: scale(1.05);
 }
 
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
+.hover\:scale-105:active {
+  transform: scale(1);
 }
 
-body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  transition: color 0.2s ease, background-color 0.2s ease;
-  margin: 0;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* Container widths */
+.max-w-7xl {
+  max-width: 80rem;
+}
+
+.max-w-4xl {
+  max-width: 64rem;
+}
+
+.max-w-2xl {
+  max-width: 32rem;
+}
+
+/* Spacing */
+.space-x-4 > :not([hidden]):not(.flex):not(.grid) {
+  --tw-space-x-reverse: 0;
+  margin-right: calc(1rem * calc(1 - var(--tw-space-x-reverse)));
+  margin-left: calc(1rem * var(--tw-space-x-reverse));
+}
+
+.space-y-6 > :not([hidden]):not(.flex):not(.grid) {
+  --tw-space-y-reverse: 0;
+  margin-bottom: calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-top: calc(1.5rem * var(--tw-space-y-reverse));
+}
+
+/* Sections */
+section {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+/* Animation keyframes */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Utility classes for animations */
+.animate-fadeInUp {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.8s ease-out forwards;
 }
